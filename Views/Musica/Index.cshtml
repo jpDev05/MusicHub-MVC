@@ -120,15 +120,32 @@
 
                             <div class="lista__artista">
                                 @{
-                                    var artistas = m.MusicaArtista?
+                                    var artistasDaMusica = m.MusicaArtista?
                                         .Where(ma => ma.IdArtistaNavigation != null)
-                                        .Select(ma => ma.IdArtistaNavigation.NomeArtistico)
+                                        .Select(ma => ma.IdArtistaNavigation)
                                         .ToList();
                                 }
 
-                                @(artistas != null && artistas.Any()
-                                    ? string.Join(", ", artistas)
-                                    : "Artista não informado")
+                                @if (artistasDaMusica != null && artistasDaMusica.Any())
+                                {
+                                    @for (var i = 0; i < artistasDaMusica.Count; i++)
+                                    {
+                                        <a class="lista__artista-link"
+                                           asp-controller="Artista"
+                                           asp-action="Perfil"
+                                           asp-route-id="@artistasDaMusica[i].IdArtista">
+                                            @artistasDaMusica[i].NomeArtistico
+                                        </a>
+                                        @if (i < artistasDaMusica.Count - 1)
+                                        {
+                                            <span>, </span>
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    <span>Artista não informado</span>
+                                }
                             </div>
 
                         </div>

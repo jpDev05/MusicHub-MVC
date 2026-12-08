@@ -17,6 +17,22 @@ public class ArtistaController : Controller
         _context = context;
     }
 
+    private async Task CarregarGeneros()
+    {
+        ViewBag.Generos = await _context.Genero
+            .OrderBy(g => g.Nome)
+            .ToListAsync();
+    }
+
+    // Mantém a rota de cadastro que já existia no projeto.
+    [Authorize(Roles = "Artista, Administrador")]
+    [HttpGet]
+    public async Task<IActionResult> Cadastrar()
+    {
+        await CarregarGeneros();
+        return View();
+    }
+
     // Perfil público e dinâmico: /Artista/Perfil/{id}
     [HttpGet]
     public async Task<IActionResult> Perfil(int id)

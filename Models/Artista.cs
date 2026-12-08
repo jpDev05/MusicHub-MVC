@@ -27,5 +27,7 @@ public partial class Artista
 
     public virtual ICollection<Album> Album { get; set; } = new List<Album>();
 
+    public virtual ICollection<ArtistaSeguidor> ArtistaSeguidor { get; set; } = new List<ArtistaSeguidor>();
+
     public virtual ICollection<MusicaArtista> MusicaArtista { get; set; } = new List<MusicaArtista>();
 }

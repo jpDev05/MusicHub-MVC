@@ -363,3 +363,17 @@ input[type="file"].campo {
   .botao { transition: none; }
   .botao:hover { transform: none; }
 }
+
+/* Links para os perfis públicos dos artistas */
+.lista__artista-link {
+  color: inherit;
+  text-decoration: none;
+  opacity: .72;
+  transition: opacity .15s, text-decoration-color .15s;
+}
+.lista__artista-link:hover {
+  color: #fff;
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

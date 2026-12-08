@@ -5,6 +5,8 @@ namespace MusicHub.ViewModels
 {
     public class EditarArtistaViewModel
     {
+        public IFormFile? Foto { get; set; }
+
     [Required(ErrorMessage = "O campo Nome Artístico é obrigatório.")]
     public int IdArtista { get; set; }
     
